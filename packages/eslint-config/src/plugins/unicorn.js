@@ -27,5 +27,13 @@ export default definePlugin({
     // one-line JSDoc/TSDoc — into a three-line block. One-line `/** … */` is the
     // conventional JSDoc form, and comment layout is a style call, not a defect.
     'unicorn/single-line-block-comment-style': 'off',
+    // Recommended `error` since v77. It strips the leading `*` from every JSDoc
+    // line, which `jsdoc/require-asterisk-prefix` (enabled in `jsdoc.js`) puts
+    // back, so `--fix` goes in circles. The prefix is the conventional form.
+    'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+    // Recommended `error` since v77. It flags any parameter whose callers all
+    // happen to pass the same value, so it penalizes small general-purpose
+    // helpers (`setItem(key, value)`) until a second value comes along.
+    'unicorn/no-unnecessary-parameters': 'off',
   },
 });
