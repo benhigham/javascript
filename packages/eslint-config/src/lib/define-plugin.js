@@ -36,8 +36,8 @@ import { DEFAULT_FILES } from './file-patterns.js';
  * @param {DefinePluginInput} input The block's varying data.
  * @returns {Linter.Config} The flat-config block.
  */
-export const definePlugin = ({ name, slug, plugin, rules, files, settings }) => ({
-  name: blockName(slug ?? name),
+export const definePlugin = ({ name, slug = name, plugin, rules, files, settings }) => ({
+  name: blockName(slug),
   ...(files !== null && { files: files ?? [...DEFAULT_FILES] }),
   plugins: {
     [name]: plugin,

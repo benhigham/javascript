@@ -110,7 +110,8 @@ const lintScss = (code, shouldFix = false) =>
     codeFilename: path.join(PKG_ROOT, 'fixture.scss'),
   });
 
-const isFlagged = (results, rule) => results[0].warnings.some((warning) => warning.rule === rule);
+const hasRedundantNesting = (results) =>
+  results[0].warnings.some((warning) => warning.rule === REDUNDANT_NESTING);
 
 describe('the nesting rules deliberately do not converge under --fix (ADR-0010)', () => {
   it('flags a hand-written redundant `&` before a combinator', async () => {
@@ -122,7 +123,7 @@ describe('the nesting rules deliberately do not converge under --fix (ADR-0010)'
 }
 `);
 
-    expect(isFlagged(results, REDUNDANT_NESTING)).toBe(true);
+    expect(hasRedundantNesting(results)).toBe(true);
   });
 
   it('use-nesting --fix produces the `& p` form the redundant rule then rejects', async () => {
@@ -144,7 +145,7 @@ describe('the nesting rules deliberately do not converge under --fix (ADR-0010)'
     // ... and re-linting the fixed output still flags that `&` — non-convergence.
     const { results } = await lintScss(fixed);
 
-    expect(isFlagged(results, REDUNDANT_NESTING)).toBe(true);
+    expect(hasRedundantNesting(results)).toBe(true);
   });
 });
 

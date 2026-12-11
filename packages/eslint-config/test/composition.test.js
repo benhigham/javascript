@@ -251,6 +251,19 @@ describe('curated tunings win over the presets they layer on top of', () => {
       }
     }
   });
+
+  it('lets jsdoc alone decide on asterisk prefixes, so --fix converges on JS and TS files', async () => {
+    for (const entry of ['.', './browser']) {
+      for (const file of [FIXTURES.js, FIXTURES.ts]) {
+        const config = await resolveConfig(entry, file);
+
+        expect(severityOf(config, 'jsdoc/require-asterisk-prefix')).toBe('error');
+        expect(severityOf(config, 'unicorn/no-asterisk-prefix-in-documentation-comments')).toBe(
+          'off',
+        );
+      }
+    }
+  });
 });
 
 describe('the JSDoc flavor split permits inline types on JS but not TS', () => {
