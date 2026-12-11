@@ -1,5 +1,24 @@
 # @benhigham/eslint-config
 
+## 7.1.0
+
+### Minor Changes
+
+- [#176](https://github.com/benhigham/javascript/pull/176) [`6b1f3eb`](https://github.com/benhigham/javascript/commit/6b1f3eb402e128d142f99bd9858a5f8ee9169e21) - Update `eslint-plugin-jsdoc` to v65. No rules are added or removed, but
+  `jsdoc/informative-docs` now also checks interface members, type literals, and
+  `#private` members, which may surface new errors in a consumer's CI. Several
+  false positives and autofix bugs are also fixed.
+
+- [#183](https://github.com/benhigham/javascript/pull/183) [`9e5bb84`](https://github.com/benhigham/javascript/commit/9e5bb84b8a303cefb84f6a86a50e5c46baac131c) - Update `@graphql-eslint/eslint-plugin` to v5, which replaces a vulnerable version
+  of `@graphql-tools/utils` and adds support for `graphql` v17. If you use the
+  optional `@apollo/subgraph` peer dependency, it must now be v2.16.0 or later.
+
+### Patch Changes
+
+- [#182](https://github.com/benhigham/javascript/pull/182) [`2a2f247`](https://github.com/benhigham/javascript/commit/2a2f2479c11e7b991f4282a7e248931822f34620) - Drop the seven `vitest/padding-around-*` rules. `eslint-config-prettier` 10.2.0
+  turns them off as formatting rules, so they already had no effect for consumers
+  who resolve to that version.
+
 ## 7.0.0
 
 ### Major Changes
