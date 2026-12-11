@@ -6,11 +6,16 @@ allowBuilds:
   unrs-resolver: true
 
 overrides:
-  # Security pins for vulnerable transitive deps. All DoS, dev-only scope.
+  # Security pins for vulnerable transitive deps whose parents' ranges exclude the patched version.
+  # They only affect this repo's dev tree; overrides don't reach consumers.
   #
-  # markdownlint-cli2@0.23.2 (latest) exact-pins vulnerable smol-toml@1.7.0 (GHSA-7w5x-hrqm-74c2).
-  # Remove once markdownlint-cli2 bumps its pin.
-  markdownlint-cli2>smol-toml: ^1.7.1
+  # graphql-config@6.0.0 (latest) requires minimatch ^10, which has no patched release
+  # (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). Remove once graphql-config allows minimatch 11.
+  graphql-config>minimatch: ^11.0.8
+  #
+  # micromark-extension-math@3.1.0 (latest, via markdownlint) requires katex ^0.16, which has no
+  # patched release (GHSA-238p-pmpm-9mq7). Remove once it allows katex 0.18.2 or later.
+  micromark-extension-math>katex: ^0.18.2
   #
   # Several bundled ESLint plugins (@eslint-react/*, eslint-plugin-react-*) declare an unbounded
   # `typescript` peer, so lock-file maintenance resolves it to the newest major (currently 7.x).
