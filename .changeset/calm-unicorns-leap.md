@@ -2,13 +2,12 @@
 '@benhigham/eslint-config': major
 ---
 
-Update `eslint-plugin-unicorn` from v75 to v80. The `recommended` preset gains 25 new error-level rules, which may surface new errors in a consumer's CI. The ESLint (`>=10.4`) and Node.js floors are unchanged.
+Update `eslint-plugin-unicorn` from v75 to v80. The `recommended` preset gains 24 new error-level rules, which may surface new errors in a consumer's CI. The ESLint (`>=10.4`) and Node.js floors are unchanged.
 
 Autofixable:
 
 - `unicorn/no-invalid-url-protocol-comparison`
 - `unicorn/no-leading-empty-lines`
-- `unicorn/no-unnecessary-parameters`
 - `unicorn/prefer-escaped-irregular-whitespace`
 - `unicorn/prefer-literal-ascii`
 - `unicorn/prefer-promise-static-methods`
@@ -37,6 +36,9 @@ Not autofixable:
 
 Existing rules may also report more: many used to skip code containing comments, and type inference has improved.
 
-Another rule, `unicorn/no-asterisk-prefix-in-documentation-comments`, was promoted into the preset upstream but is disabled here. It strips the leading `*` that `jsdoc/require-asterisk-prefix` adds back, so `--fix` never settles.
+Two more rules were added to the preset upstream but are disabled here. Re-enable the second locally if you want it:
+
+- `unicorn/no-asterisk-prefix-in-documentation-comments` strips the leading `*` that `jsdoc/require-asterisk-prefix` adds back, so `--fix` never settles.
+- `unicorn/no-unnecessary-parameters` flags any parameter whose callers all pass the same value, which penalizes small general-purpose helpers.
 
 `unicorn/no-async-promise-finally` is no longer enabled. Eleven CSS rules, such as `unicorn/no-duplicate-css-selectors`, moved to `eslint-cssicorn`; this config never enabled them, but remove any override that names one.

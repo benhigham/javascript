@@ -252,6 +252,16 @@ describe('curated tunings win over the presets they layer on top of', () => {
     }
   });
 
+  it('leaves small helpers with a constant argument alone on JS and TS files', async () => {
+    for (const entry of ['.', './browser']) {
+      for (const file of [FIXTURES.js, FIXTURES.ts]) {
+        const config = await resolveConfig(entry, file);
+
+        expect(severityOf(config, 'unicorn/no-unnecessary-parameters')).toBe('off');
+      }
+    }
+  });
+
   it('lets jsdoc alone decide on asterisk prefixes, so --fix converges on JS and TS files', async () => {
     for (const entry of ['.', './browser']) {
       for (const file of [FIXTURES.js, FIXTURES.ts]) {
