@@ -1,6 +1,7 @@
 import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import { describe, expect, it } from 'vitest';
 
+import { BLOCK_NS } from '../src/lib/block-name.js';
 import {
   configBlocksOf,
   defaultConfigOf,
@@ -11,7 +12,6 @@ import {
   STANDALONE_EXPORTS,
   TESTED_EXPORTS,
 } from './helpers.js';
-import { BLOCK_NS } from '../src/lib/block-name.js';
 
 describe('scopeToTs keeps the type-checked global disables off JS files', () => {
   it('disables core no-unused-vars on TS but keeps it on JS, under ./typescript', async () => {
