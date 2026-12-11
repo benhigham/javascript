@@ -17,6 +17,7 @@ jobs:
   ci:
     name: CI
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       TURBO_LOG_ORDER: grouped
       # setup-node provides Node.js; without this, mise-action would install it again from .mise.toml
