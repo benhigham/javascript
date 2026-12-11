@@ -256,6 +256,21 @@ describe('curated tunings win over the presets they layer on top of', () => {
   });
 });
 
+describe('the JSDoc flavor split permits inline types on JS but not TS', () => {
+  // JS has no other type source, and the rule's autofix strips JSDoc types; on TS
+  // the rule comes from the upstream preset alone (ADR-0002).
+  it.each(STANDALONE_EXPORTS)(
+    'keeps jsdoc/no-types off on JS and error on TS under %s',
+    async (entry) => {
+      const js = await resolveConfig(entry, FIXTURES.js);
+      const ts = await resolveConfig(entry, FIXTURES.ts);
+
+      expect(severityOf(js, 'jsdoc/no-types')).toBe('off');
+      expect(severityOf(ts, 'jsdoc/no-types')).toBe('error');
+    },
+  );
+});
+
 describe('eslint-config-prettier is applied last to turn formatting rules off', () => {
   // unicorn enables unicorn/no-nested-ternary; prettier turns it off. If the
   // prettier tail were dropped or reordered, this would resolve back to 'error'.
