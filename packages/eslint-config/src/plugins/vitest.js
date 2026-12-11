@@ -9,7 +9,7 @@ import { TEST_FILES, TS_TEST_FILES, TYPE_TEST_FILES } from '../lib/file-patterns
  * The curated vitest rule set. Shared between the runtime test layer (`config`,
  * scoped to TEST_FILES) and the type-test layer (`tsTypeTestConfig`, scoped to
  * TYPE_TEST_FILES), so both build on a single source of truth — the type-test
- * block only differs by a small deny-list, applied on top.
+ * block only differs by a one-rule deny-list, applied on top.
  * @type {Linter.RulesRecord}
  */
 const rules = {
@@ -61,15 +61,6 @@ const rules = {
   // Hook ordering.
   'vitest/prefer-hooks-on-top': 'error',
   'vitest/prefer-hooks-in-order': 'error',
-
-  // Blank-line padding around test constructs (auto-fixable).
-  'vitest/padding-around-after-all-blocks': 'error',
-  'vitest/padding-around-after-each-blocks': 'error',
-  'vitest/padding-around-before-all-blocks': 'error',
-  'vitest/padding-around-before-each-blocks': 'error',
-  'vitest/padding-around-describe-blocks': 'error',
-  'vitest/padding-around-expect-groups': 'error',
-  'vitest/padding-around-test-blocks': 'error',
 
   // Cheap guardrails that rarely fire but catch genuine mistakes.
   'vitest/max-nested-describe': 'error',
@@ -184,11 +175,10 @@ export const tsConfig = {
  * `typecheck: true`. It is composed only by `typescript.js`, after the
  * `projectService` block, so the type-requiring rules always have type info.
  *
- * Two curated rules are turned off here because they misfire on idiomatic type
+ * One curated rule is turned off here because it misfires on idiomatic type
  * tests (empirically, against the plugin's behavior): `require-hook` flags a
- * bare top-level `expectTypeOf`/`assertType` as setup that belongs in a hook,
- * and `padding-around-expect-groups` treats a type assertion as a runtime expect
- * group. The structural rules triage suspected — `consistent-test-filename`
+ * bare top-level `expectTypeOf`/`assertType` as setup that belongs in a hook.
+ * The structural rules triage suspected — `consistent-test-filename`
  * (self-skips a `-d` name via its `allTestPattern`) and `require-top-level-describe`
  * (only fires on a `test()` outside `describe`, same as runtime) — do not, so
  * they stay on. See ADR-0005.
@@ -206,7 +196,6 @@ export const tsTypeTestConfig = {
   rules: {
     ...rules,
     'vitest/require-hook': 'off',
-    'vitest/padding-around-expect-groups': 'off',
   },
 };
 
