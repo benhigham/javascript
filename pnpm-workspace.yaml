@@ -36,7 +36,7 @@ catalog:
   lefthook: ^2.1.4
   markdownlint-cli2: ^0.24.0
   prettier: ^3.8.1
-  stylelint: ^17.4.0
+  stylelint: ^18.0.0
   turbo: ^2.8.17
   typescript: ^6.0.0
   vitest: ^5.0.0
