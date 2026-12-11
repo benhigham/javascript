@@ -61,7 +61,7 @@ The repo's own ESLint rule customisations layered over the bundled presets, in `
 _Avoid_: tuning (bare — overloaded with the composition-invariant sense)
 
 **Type-test file**:
-A vitest test file using the `-d` suffix convention — `*.{test,spec}-d.{ts,tsx,mts,cts}` — whose body holds type-level assertions (`expectTypeOf`/`assertType`) rather than runtime ones. Inherently TypeScript and meaningful only with type information, so `@benhigham/eslint-config` lints it solely in the type-aware layer (where `typecheck: true` rides with `projectService`), never under the base/non-type-aware exports; the runtime test layer excludes it outright. The few curated vitest rules that assume a runtime test (`require-hook`, `padding-around-expect-groups`) are turned off for it.
+A vitest test file using the `-d` suffix convention — `*.{test,spec}-d.{ts,tsx,mts,cts}` — whose body holds type-level assertions (`expectTypeOf`/`assertType`) rather than runtime ones. Inherently TypeScript and meaningful only with type information, so `@benhigham/eslint-config` lints it solely in the type-aware layer (where `typecheck: true` rides with `projectService`), never under the base/non-type-aware exports; the runtime test layer excludes it outright. The one curated vitest rule that assumes a runtime test (`require-hook`) is turned off for it.
 _Avoid_: type test (the activity), test file (overloaded — reserve for runtime `*.{test,spec}.*` files)
 
 **Fix convergence**:

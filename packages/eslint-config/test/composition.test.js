@@ -149,8 +149,7 @@ describe('type-test files (*.test-d.ts) are linted only in the type-aware layer'
   // Type tests need `typecheck` + `projectService` to be meaningful, both of
   // which live only in ./typescript+. The base (.) export must leave them with
   // no vitest layer at all; ./typescript lints them with typecheck on, minus the
-  // structural rules that misfire on type tests (require-hook, the expect-group
-  // padding). See ADR-0005.
+  // structural rule that misfires on type tests (require-hook). See ADR-0005.
   it('gives a -d file no vitest rules and no typecheck under the base (.) export', async () => {
     const typeTest = await resolveConfig('.', FIXTURES.typeTest);
 
@@ -188,16 +187,14 @@ describe('type-test files (*.test-d.ts) are linted only in the type-aware layer'
     expect(typeTest.settings?.vitest?.typecheck).toBe(true);
   });
 
-  it('turns off the rules that misfire on type tests, on -d files only', async () => {
+  it('turns off the rule that misfires on type tests, on -d files only', async () => {
     const typeTest = await resolveConfig('./typescript', FIXTURES.typeTest);
     const test = await resolveConfig('./typescript', FIXTURES.test);
 
     expect(severityOf(typeTest, 'vitest/require-hook')).toBe('off');
-    expect(severityOf(typeTest, 'vitest/padding-around-expect-groups')).toBe('off');
 
-    // The deny-list is scoped to type-test files: runtime test files keep them.
+    // The deny-list is scoped to type-test files: runtime test files keep it.
     expect(severityOf(test, 'vitest/require-hook')).toBe('error');
-    expect(severityOf(test, 'vitest/padding-around-expect-groups')).toBe('error');
   });
 
   it('keeps rules triage suspected but that do not misfire (e.g. require-top-level-describe)', async () => {
