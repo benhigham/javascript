@@ -15,8 +15,8 @@ Shared JavaScript tooling configurations — ESLint, Prettier, Stylelint, Commit
 
 ## Prerequisites
 
-- **Node.js** ≥ 22
-- **pnpm** ≥ 11
+- **Node.js** 26 (`devEngines` in [`package.json`](./package.json); selected automatically by [mise](https://mise.jdx.dev))
+- **pnpm** 12 (`packageManager` in [`package.json`](./package.json))
 
 ## Development
 

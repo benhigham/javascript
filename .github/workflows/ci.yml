@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TURBO_LOG_ORDER: grouped
+      # setup-node provides Node.js; without this, mise-action would install it again from .mise.toml
+      MISE_DISABLE_TOOLS: node
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -82,6 +84,9 @@ jobs:
 
       - name: Lint affected packages
         if: github.event_name == 'pull_request'
+        env:
+          # The PR checkout has no local `main` for Turborepo to compare against
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
         run: pnpm run lint:affected
 
       - name: Lint all packages
@@ -90,6 +95,9 @@ jobs:
 
       - name: Test affected packages
         if: github.event_name == 'pull_request'
+        env:
+          # The PR checkout has no local `main` for Turborepo to compare against
+          TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
         run: pnpm run test:affected
 
       - name: Test all packages

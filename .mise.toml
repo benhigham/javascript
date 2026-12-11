@@ -1,2 +1,4 @@
 [tools]
 actionlint = "1.7.12"
+# Keep in step with `devEngines.runtime` in package.json: npm and npx refuse to run on any other major.
+node = "26"
