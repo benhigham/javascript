@@ -20,7 +20,7 @@ Use the default canonical triage labels. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-This repo uses a single-context domain-doc layout. See `docs/agents/domain.md`.
+This repo uses a single-context domain-doc layout (`GLOSSARY.md` + `docs/adr/`). See `docs/agents/domain.md`.
 
 ## Commands
 
@@ -56,7 +56,7 @@ Each package has `lint` and `lint:fix` scripts. Formatting is run from the repos
 
 The monorepo dogfoods its own configs: `@benhigham/prettier-config` (via `prettier.config.js`) and `@benhigham/commitlint-config` (via `commitlint.config.js`), both referenced as `workspace:*` devDependencies.
 
-Dependency pinning has release implications. Bundled plugins that ship to consumers (e.g. `@eslint-react/...`, `@graphql-eslint/...`) are direct `dependencies`, pinned with `^` in each package — bumping one is consumer-facing and **needs a changeset**. Tooling used only to develop this repo (`eslint`, `prettier`, `stylelint`, `@commitlint/cli`) routes through `catalog:` in devDependencies and warrants no release. CONTEXT.md formalizes these as _consumer-facing_ vs _tooling_ dependencies.
+Dependency pinning has release implications. Bundled plugins that ship to consumers (e.g. `@eslint-react/...`, `@graphql-eslint/...`) are direct `dependencies`, pinned with `^` in each package — bumping one is consumer-facing and **needs a changeset**. Tooling used only to develop this repo (`eslint`, `prettier`, `stylelint`, `@commitlint/cli`) routes through `catalog:` in devDependencies and warrants no release. GLOSSARY.md formalizes these as _consumer-facing_ vs _tooling_ dependencies.
 
 ## Commit Convention
 
