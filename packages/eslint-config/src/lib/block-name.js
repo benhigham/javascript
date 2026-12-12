@@ -3,7 +3,7 @@
  * package name. Held as one literal so a typo in the scope is impossible and the
  * composition test asserts against the same prefix. A block's `name` is
  * tooling-visible (`eslint --inspect-config`, ESLint's error messages) but never
- * enters the resolved config; see CONTEXT.md, _Block_, and ADR-0009.
+ * enters the resolved config; see GLOSSARY.md, _Block_, and ADR-0009.
  * @type {string}
  */
 export const BLOCK_NS = '@benhigham/eslint-config';

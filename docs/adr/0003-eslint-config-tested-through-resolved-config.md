@@ -1,6 +1,6 @@
 # eslint-config is tested through its resolved config
 
-`@benhigham/eslint-config` is a deep module whose interface is the _resolved config per file_ (CONTEXT.md), and it shipped with no tests — every composition invariant was enforced by a comment. We test it by resolving each exported config against representative virtual file paths with ESLint's `calculateConfigForFile` and asserting **targeted facts** (severity + the options we set) about the effective rule entries — the same surface a consumer experiences, so a test fails for the same reason a consumer would.
+`@benhigham/eslint-config` is a deep module whose interface is the _resolved config per file_ (GLOSSARY.md), and it shipped with no tests — every composition invariant was enforced by a comment. We test it by resolving each exported config against representative virtual file paths with ESLint's `calculateConfigForFile` and asserting **targeted facts** (severity + the options we set) about the effective rule entries — the same surface a consumer experiences, so a test fails for the same reason a consumer would.
 
 ## Considered Options
 
